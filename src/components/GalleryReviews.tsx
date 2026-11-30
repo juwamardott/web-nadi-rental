@@ -7,14 +7,69 @@ interface GalleryReviewsProps {
   dict: Dictionary;
 }
 
-const PHOTOS = [
-  { src: "/images/gallery/galeri-4.webp", width: 546, height: 800 },
-  { src: "/images/gallery/galeri-2.webp", width: 800, height: 651 },
-  { src: "/images/gallery/galeri-7.webp", width: 652, height: 800 },
-  { src: "/images/gallery/galeri-8.webp", width: 749, height: 800 },
-  { src: "/images/gallery/galeri-5.webp", width: 666, height: 800 },
-  { src: "/images/gallery/galeri-6.webp", width: 632, height: 800 },
+interface Photo {
+  src: string;
+  width: number;
+  height: number;
+  captionIndex: number;
+}
+
+const PHOTOS: Photo[] = [
+  { src: "/images/gallery/galeri-4.webp", width: 546, height: 800, captionIndex: 0 },
+  { src: "/images/gallery/galeri-2.webp", width: 800, height: 651, captionIndex: 1 },
+  { src: "/images/gallery/galeri-7.webp", width: 652, height: 800, captionIndex: 2 },
+  { src: "/images/gallery/galeri-8.webp", width: 749, height: 800, captionIndex: 3 },
+  { src: "/images/gallery/galeri-5.webp", width: 666, height: 800, captionIndex: 4 },
+  { src: "/images/gallery/galeri-6.webp", width: 632, height: 800, captionIndex: 5 },
 ];
+
+// CSS multi-column sengaja tidak dipakai: WebKit/iOS sering gagal menyeimbangkan
+// kolom setelah gambar selesai dimuat (height:auto + loading="lazy"), sehingga
+// muncul jarak kosong atau gambar yang belum tampil. Kolom flex dibagi manual
+// berdasarkan rasio tinggi gambar agar tetap seimbang di semua browser.
+function distributePhotos(photos: Photo[], columnCount: number): Photo[][] {
+  const columns: Photo[][] = Array.from({ length: columnCount }, () => []);
+  const heights = Array<number>(columnCount).fill(0);
+
+  [...photos]
+    .sort((a, b) => b.height / b.width - a.height / a.width)
+    .forEach((photo) => {
+      const shortest = heights.indexOf(Math.min(...heights));
+      columns[shortest].push(photo);
+      heights[shortest] += photo.height / photo.width;
+    });
+
+  return columns;
+}
+
+const MOBILE_COLUMNS = distributePhotos(PHOTOS, 2);
+const DESKTOP_COLUMNS = distributePhotos(PHOTOS, 3);
+
+function GalleryColumn({ photos, dict }: { photos: Photo[]; dict: Dictionary }) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-3">
+      {photos.map((photo) => (
+        <figure
+          key={photo.src}
+          className="group relative overflow-hidden rounded-2xl border border-brand-border bg-white"
+        >
+          <Image
+            src={photo.src}
+            alt={dict.gallery.captions[photo.captionIndex]}
+            width={photo.width}
+            height={photo.height}
+            priority={photo.captionIndex === 0}
+            className="block h-auto w-full transition duration-500 group-hover:scale-105"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-transparent to-transparent" />
+          {/* <figcaption className="absolute inset-x-0 bottom-0 p-3 text-xs font-semibold text-white">
+            {dict.gallery.captions[photo.captionIndex]}
+          </figcaption> */}
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export function GalleryReviews({ dict }: GalleryReviewsProps) {
   return (
@@ -39,24 +94,15 @@ export function GalleryReviews({ dict }: GalleryReviewsProps) {
           </a>
         </div>
 
-        <div className="mt-10 columns-2 gap-3 sm:columns-3">
-          {PHOTOS.map((photo, index) => (
-            <figure
-              key={photo.src}
-              className="group relative mb-3 break-inside-avoid overflow-hidden rounded-2xl border border-brand-border bg-white"
-            >
-              <Image
-                src={photo.src}
-                alt={dict.gallery.captions[index]}
-                width={photo.width}
-                height={photo.height}
-                className="block h-auto w-full transition duration-500 group-hover:scale-105"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-transparent to-transparent" />
-              {/* <figcaption className="absolute inset-x-0 bottom-0 p-3 text-xs font-semibold text-white">
-                {dict.gallery.captions[index]}
-              </figcaption> */}
-            </figure>
+        <div className="mt-10 flex gap-3 sm:hidden">
+          {MOBILE_COLUMNS.map((photos, columnIndex) => (
+            <GalleryColumn key={columnIndex} photos={photos} dict={dict} />
+          ))}
+        </div>
+
+        <div className="mt-10 hidden gap-3 sm:flex">
+          {DESKTOP_COLUMNS.map((photos, columnIndex) => (
+            <GalleryColumn key={columnIndex} photos={photos} dict={dict} />
           ))}
         </div>
 

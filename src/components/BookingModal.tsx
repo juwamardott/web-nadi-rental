@@ -135,7 +135,7 @@ export function BookingModal({ bike, lang, dict, onClose }: BookingModalProps) {
               }`}
                 fill
                 sizes="80px"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
             <div className="min-w-0">

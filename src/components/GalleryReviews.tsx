@@ -8,12 +8,12 @@ interface GalleryReviewsProps {
 }
 
 const PHOTOS = [
-  "/images/gallery/galeri-4.webp",
-  "/images/gallery/galeri-2.webp",
-  "/images/gallery/galeri-7.webp",
-  "/images/gallery/galeri-8.webp",
-  "/images/gallery/galeri-5.webp",
-  "/images/gallery/galeri-6.webp",
+  { src: "/images/gallery/galeri-4.webp", width: 546, height: 800 },
+  { src: "/images/gallery/galeri-2.webp", width: 800, height: 651 },
+  { src: "/images/gallery/galeri-7.webp", width: 652, height: 800 },
+  { src: "/images/gallery/galeri-8.webp", width: 749, height: 800 },
+  { src: "/images/gallery/galeri-5.webp", width: 666, height: 800 },
+  { src: "/images/gallery/galeri-6.webp", width: 632, height: 800 },
 ];
 
 export function GalleryReviews({ dict }: GalleryReviewsProps) {
@@ -39,32 +39,20 @@ export function GalleryReviews({ dict }: GalleryReviewsProps) {
           </a>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="mt-10 columns-2 gap-3 sm:columns-3">
           {PHOTOS.map((photo, index) => (
             <figure
-              key={photo}
-              className={`group relative overflow-hidden rounded-2xl border border-brand-border bg-white ${
-                index === 0
-                  ? "col-span-2 aspect-[16/10] sm:row-span-2 sm:aspect-auto"
-                  : index === PHOTOS.length - 1
-                    ? "aspect-[4/3] max-sm:col-span-2 max-sm:aspect-[16/10]"
-                    : "aspect-[4/3]"
-              }`}
+              key={photo.src}
+              className="group relative mb-3 break-inside-avoid overflow-hidden rounded-2xl border border-brand-border bg-white"
             >
               <Image
-                src={photo}
+                src={photo.src}
                 alt={dict.gallery.captions[index]}
-                fill
-                sizes={
-                  index === 0
-                    ? "(max-width: 640px) 100vw, 66vw"
-                    : index === PHOTOS.length - 1
-                      ? "(max-width: 640px) 100vw, 33vw"
-                      : "(max-width: 640px) 50vw, 33vw"
-                }
-                className="object-cover transition duration-500 group-hover:scale-105"
+                width={photo.width}
+                height={photo.height}
+                className="block h-auto w-full transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-transparent to-transparent" />
               {/* <figcaption className="absolute inset-x-0 bottom-0 p-3 text-xs font-semibold text-white">
                 {dict.gallery.captions[index]}
               </figcaption> */}

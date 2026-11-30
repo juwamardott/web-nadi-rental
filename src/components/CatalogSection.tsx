@@ -131,7 +131,7 @@ interface BikeCardProps {
 function BikeCard({ bike, lang, dict, onBook }: BikeCardProps) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lift">
-      <div className="relative aspect-[4/3] overflow-hidden bg-brand-surface">
+      <div className="relative aspect-[4/3] overflow-hidden bg-white">
         <Image
           src={bike.image}
           alt={`${bike.name} — ${
@@ -139,7 +139,7 @@ function BikeCard({ bike, lang, dict, onBook }: BikeCardProps) {
           }`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-contain transition duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
           {bike.popular ? (

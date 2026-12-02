@@ -50,7 +50,7 @@ export const BIKES: Bike[] = [
     category: "daily",
     cc: 125,
     priceDaily: 80000,
-    popular: true,
+    popular: false,
     image: "/images/bikes/honda-vario-125.webp",
     specs: {
       id: [
@@ -134,7 +134,7 @@ export const BIKES: Bike[] = [
     category: "daily",
     cc: 125,
     priceDaily: 125000,
-    popular: true,
+    popular: false,
     image: "/images/bikes/yamaha-grand-filano.webp",
     specs: {
       id: [
@@ -176,7 +176,7 @@ export const BIKES: Bike[] = [
     category: "maxi",
     cc: 155,
     priceDaily: 150000,
-    popular: false,
+    popular: true,
     image: "/images/bikes/yamaha-nmax.webp",
     specs: {
       id: [
@@ -260,7 +260,7 @@ export const BIKES: Bike[] = [
     category: "maxi",
     cc: 250,
     priceDaily: 300000,
-    popular: false,
+    popular: true,
     image: "/images/bikes/yamaha-xmax.webp",
     specs: {
       id: [
